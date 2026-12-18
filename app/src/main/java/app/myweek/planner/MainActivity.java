@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
 
   private void startStepTracking() {
     android.hardware.SensorManager sm = (android.hardware.SensorManager) getSystemService(Context.SENSOR_SERVICE);
-    if (sm != null && sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER) != null) {
+    if (sm != null && (sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER) != null || sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_DETECTOR) != null)) {
       try { StepCounterService.start(this); } catch (Exception ignored) { }
     }
   }
