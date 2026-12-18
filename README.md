@@ -8,3 +8,5 @@ GitHub Actions builds a debug APK on every push to main/master. Open **Actions â
 The app stores schedule data and habits locally on the device.
 
 Build workflow updated to install Android SDK packages directly before compiling.
+
+APK workflow trigger refresh.
