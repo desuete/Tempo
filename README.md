@@ -30,3 +30,8 @@ Improves the weekly date selector with a clear single-day selection state, a sho
 ## Release 1.4.0
 
 A complete visual refresh with animated transitions, a refined dark interface, redesigned planner cards and activity priority levels. Existing local schedule data and habits remain compatible.
+
+
+## Release 1.5.0
+
+Smart Reminders schedule native Android notifications for future activities, with an acknowledgement action, five-minute repeat notifications, a five-minute snooze, and restoration after device reboot. Android 13+ notification permission is required. Devices without exact-alarm access use Android's inexact alarm fallback.
