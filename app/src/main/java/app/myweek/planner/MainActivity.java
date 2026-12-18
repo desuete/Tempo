@@ -19,7 +19,21 @@ public class MainActivity extends Activity {
     settings.setDomStorageEnabled(true);
     settings.setDatabaseEnabled(true);
     web.addJavascriptInterface(new UpdateBridge(this), "MyWeekUpdater");
-    web.setWebViewClient(new android.webkit.WebViewClient());
+    web.setWebViewClient(new android.webkit.WebViewClient() {
+      @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
+        return openOutside(request.getUrl());
+      }
+      @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view, String url) {
+        return openOutside(Uri.parse(url));
+      }
+      private boolean openOutside(Uri uri) {
+        if ("file".equals(uri.getScheme()) && uri.toString().startsWith("file:///android_asset/")) return false;
+        try {
+          startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, uri));
+        } catch (Exception ignored) { }
+        return true;
+      }
+    });
     setContentView(web);
     web.loadUrl("file:///android_asset/index.html");
   }
