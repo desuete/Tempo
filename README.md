@@ -58,3 +58,5 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Adds an in-app permission retry action and clearly distinguishes missing hardware from missing permission.
 
 - Checks permission and hardware availability before restoring the step-tracking service after reboot.
+
+- Aligns the in-app version checker with the native Android 1.6.1 build number.
