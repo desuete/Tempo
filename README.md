@@ -25,3 +25,8 @@ Fixes week calendar rendering and the week navigation view.
 ## Release 1.3.2
 
 Improves the weekly date selector with a clear single-day selection state, a shortcut to today, and weekday-preserving week navigation.
+
+
+## Release 1.4.0
+
+A complete visual refresh with animated transitions, a refined dark interface, redesigned planner cards and activity priority levels. Existing local schedule data and habits remain compatible.
