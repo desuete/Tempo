@@ -32,7 +32,8 @@ public final class ReminderScheduler {
     AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
     Intent i=new Intent(c,ReminderReceiver.class).setAction("app.myweek.planner.REMIND").putExtra("id",id);
     PendingIntent pi=PendingIntent.getBroadcast(c,code(id),i,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-    if (Build.VERSION.SDK_INT >= 23) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,when,pi);
+    if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,when,pi); }
+    else if (Build.VERSION.SDK_INT >= 23) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,when,pi);
     else am.setExact(AlarmManager.RTC_WAKEUP,when,pi);
   }
   static void cancel(Context c,String id) {
