@@ -41,3 +41,11 @@ Smart Reminders schedule native Android notifications for future activities, wit
 
 - Requests Android exact-alarm access so scheduled reminders can fire close to the selected minute instead of relying on delayed inexact alarms.
 - If exact-alarm access is denied, reminders use Android's inexact fallback and may be delayed by the system.
+
+
+## Release 1.6.0
+
+- Adds native Android step counting using the device hardware step-counter sensor.
+- Keeps step totals while the app is in the background through a health foreground service and attempts to restore tracking after reboot.
+- Adds daily goal, progress, estimated distance and energy, and a seven-day history view.
+- Requests the Android physical-activity permission. Distance and energy values are estimates, not medical measurements.
