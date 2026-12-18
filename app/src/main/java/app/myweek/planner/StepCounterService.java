@@ -45,6 +45,7 @@ public class StepCounterService extends Service implements SensorEventListener {
     super.onCreate();
     prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
     activeDay = todayKey();
+    lastRaw = prefs.getFloat("last_raw", -1f);
     createChannel();
     Notification n = notification(todaySteps(this));
     if (Build.VERSION.SDK_INT >= 34) {
