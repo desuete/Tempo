@@ -45,7 +45,7 @@ Smart Reminders schedule native Android notifications for future activities, wit
 
 ## Release 1.6.0
 
-- Adds native Android step counting using the device hardware step-counter sensor.
+- Adds native Android step counting using the hardware step-counter sensor, with step-detector fallback where needed.
 - Keeps step totals while the app is in the background through a health foreground service and attempts to restore tracking after reboot.
 - Adds daily goal, progress, estimated distance and energy, and a seven-day history view.
-- Requests the Android physical-activity permission. Distance and energy values are estimates, not medical measurements.
+- Requests Android physical-activity permission, shows a retry action if permission is denied, and sequences notification and activity permission prompts. Distance and energy values are estimates, not medical measurements.
