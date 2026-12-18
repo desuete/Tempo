@@ -10,3 +10,8 @@ The app stores schedule data and habits locally on the device.
 Build workflow updated to install Android SDK packages directly before compiling.
 
 APK workflow trigger refresh.
+
+
+## Release 1.3.0
+
+The 1.3.0 release introduces a refreshed navigation system, focus timer, and weekly insights dashboard.
