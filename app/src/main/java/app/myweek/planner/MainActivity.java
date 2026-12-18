@@ -23,6 +23,8 @@ public class MainActivity extends Activity {
     settings.setDomStorageEnabled(true);
     settings.setDatabaseEnabled(true);
     web.addJavascriptInterface(new UpdateBridge(this), "MyWeekUpdater");
+    ReminderScheduler.channel(this);
+    if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 44);
     web.setWebViewClient(new android.webkit.WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
         return openOutside(request.getUrl());
@@ -47,8 +49,9 @@ public class MainActivity extends Activity {
     private final Activity activity;
     UpdateBridge(Activity activity) { this.activity = activity; }
 
-    @JavascriptInterface
-    public void downloadAndInstall(String rawUrl, String version) {
+    @JavascriptInterface public void scheduleReminder(String id,String title,long when) { ReminderScheduler.schedule(activity,id,title,when); }
+    @JavascriptInterface public void cancelReminder(String id) { ReminderScheduler.cancel(activity,id); }
+    @JavascriptInterface public void downloadAndInstall(String rawUrl, String version) {
       try {
         Uri uri = Uri.parse(rawUrl);
         String host = uri.getHost();
