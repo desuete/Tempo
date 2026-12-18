@@ -24,6 +24,7 @@ public class MainActivity extends Activity {
     settings.setDatabaseEnabled(true);
     web.addJavascriptInterface(new UpdateBridge(this), "MyWeekUpdater");
     ReminderScheduler.channel(this);
+    requestExactAlarmAccess();
     if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 44);
     web.setWebViewClient(new android.webkit.WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
@@ -43,6 +44,23 @@ public class MainActivity extends Activity {
     setContentView(web);
     web.loadUrl("file:///android_asset/index.html");
     registerDownloadReceiver();
+  }
+
+  private void requestExactAlarmAccess() {
+    if (android.os.Build.VERSION.SDK_INT >= 31) {
+      android.app.AlarmManager alarms = (android.app.AlarmManager) getSystemService(Context.ALARM_SERVICE);
+      if (!alarms.canScheduleExactAlarms()) {
+        android.content.SharedPreferences prefs = getSharedPreferences("myweek_permissions", MODE_PRIVATE);
+        if (!prefs.getBoolean("exact_alarm_prompted", false)) {
+          prefs.edit().putBoolean("exact_alarm_prompted", true).apply();
+          try {
+            android.content.Intent intent = new android.content.Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+            intent.setData(Uri.parse("package:" + getPackageName()));
+            startActivity(intent);
+          } catch (Exception ignored) { }
+        }
+      }
+    }
   }
 
   public static class UpdateBridge {
