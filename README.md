@@ -15,3 +15,8 @@ APK workflow trigger refresh.
 ## Release 1.3.0
 
 The 1.3.0 release introduces a refreshed navigation system, focus timer, and weekly insights dashboard.
+
+
+## Release 1.3.1
+
+Fixes week calendar rendering and the week navigation view.
