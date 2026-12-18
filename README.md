@@ -20,3 +20,8 @@ The 1.3.0 release introduces a refreshed navigation system, focus timer, and wee
 ## Release 1.3.1
 
 Fixes week calendar rendering and the week navigation view.
+
+
+## Release 1.3.2
+
+Improves the weekly date selector with a clear single-day selection state, a shortcut to today, and weekday-preserving week navigation.
