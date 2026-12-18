@@ -1,0 +1,8 @@
+# myweek. for Android
+
+A simple weekly planner packaged as an Android WebView app.
+
+## Build
+GitHub Actions builds a debug APK on every push to main/master. Open **Actions → Build MyWeek APK**, then download the **myweek-apk** artifact after the run succeeds.
+
+The app stores schedule data and habits locally on the device.
