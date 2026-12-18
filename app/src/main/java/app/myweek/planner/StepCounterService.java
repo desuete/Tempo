@@ -54,6 +54,7 @@ public class StepCounterService extends Service implements SensorEventListener {
     manager = (SensorManager) getSystemService(SENSOR_SERVICE);
     if (manager != null) {
       counter = manager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
+      if (counter == null) counter = manager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR);
       if (counter != null) manager.registerListener(this, counter, SensorManager.SENSOR_DELAY_NORMAL);
     }
   }
@@ -77,25 +78,30 @@ public class StepCounterService extends Service implements SensorEventListener {
   }
 
   @Override public void onSensorChanged(SensorEvent event) {
-    if (event.sensor.getType() != Sensor.TYPE_STEP_COUNTER || event.values.length == 0) return;
-    float raw = event.values[0];
+    if (event.values.length == 0) return;
     String nowDay = todayKey();
     if (!nowDay.equals(activeDay)) activeDay = nowDay;
-    if (lastRaw < 0 || raw < lastRaw) {
+    int delta;
+    float raw = event.values[0];
+    if (event.sensor.getType() == Sensor.TYPE_STEP_DETECTOR) {
+      delta = Math.max(1, Math.round(raw));
+    } else if (event.sensor.getType() == Sensor.TYPE_STEP_COUNTER) {
+      if (lastRaw < 0 || raw < lastRaw) {
+        lastRaw = raw;
+        prefs.edit().putString("last_day", activeDay).putFloat("last_raw", raw).apply();
+        return;
+      }
+      delta = Math.max(0, Math.round(raw - lastRaw));
       lastRaw = raw;
-      prefs.edit().putString("last_day", activeDay).putFloat("last_raw", raw).apply();
-      return;
-    }
-    int delta = Math.max(0, Math.round(raw - lastRaw));
+    } else return;
     if (delta > 0) {
       int current = prefs.getInt("day_" + activeDay, 0);
       prefs.edit().putInt("day_" + activeDay, current + delta)
-        .putFloat("last_raw", raw).putString("last_day", activeDay).apply();
-      lastRaw = raw;
+        .putFloat("last_raw", lastRaw).putString("last_day", activeDay).apply();
       NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
       nm.notify(NOTIFICATION_ID, notification(current + delta));
       sendBroadcast(new Intent("app.myweek.planner.STEPS_UPDATED"));
-    } else lastRaw = raw;
+    }
   }
 
   @Override public void onAccuracyChanged(Sensor sensor, int accuracy) { }
