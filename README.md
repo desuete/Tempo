@@ -49,3 +49,10 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Keeps step totals while the app is in the background through a health foreground service and attempts to restore tracking after reboot.
 - Adds daily goal, progress, estimated distance and energy, and a seven-day history view.
 - Requests Android physical-activity permission, shows a retry action if permission is denied, and sequences notification and activity permission prompts. Distance and energy values are estimates, not medical measurements.
+
+
+## Release 1.6.1
+
+- Improves step sensor compatibility by supporting both Android's cumulative step-counter sensor and event-based step-detector sensor.
+- Sequences notification and physical-activity permission requests to avoid overlapping Android dialogs.
+- Adds an in-app permission retry action and clearly distinguishes missing hardware from missing permission.
