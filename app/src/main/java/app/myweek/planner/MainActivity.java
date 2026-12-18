@@ -6,8 +6,12 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Environment;
 import android.webkit.JavascriptInterface;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
+import android.database.Cursor;
 
 public class MainActivity extends Activity {
+  private BroadcastReceiver downloadReceiver;
   @Override public void onCreate(android.os.Bundle state) {
     super.onCreate(state);
     getWindow().setStatusBarColor(android.graphics.Color.rgb(16,14,24));
@@ -36,6 +40,7 @@ public class MainActivity extends Activity {
     });
     setContentView(web);
     web.loadUrl("file:///android_asset/index.html");
+    registerDownloadReceiver();
   }
 
   public static class UpdateBridge {
@@ -53,11 +58,13 @@ public class MainActivity extends Activity {
 
         DownloadManager.Request request = new DownloadManager.Request(uri);
         request.setMimeType("application/vnd.android.package-archive");
+        request.addRequestHeader("User-Agent", "Mozilla/5.0 (Linux; Android) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
+        request.addRequestHeader("Accept", "application/vnd.android.package-archive,application/octet-stream,*/*");
         request.setTitle("myweek. " + version);
         request.setDescription("Se descarcă actualizarea. Apasă notificarea când se termină.");
         request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
         request.setAllowedOverMetered(true);
-        request.setAllowedOverRoaming(false);
+        request.setAllowedOverRoaming(true);
         request.setDestinationInExternalPublicDir(
             Environment.DIRECTORY_DOWNLOADS, "myweek-" + version + ".apk");
 
@@ -70,6 +77,53 @@ public class MainActivity extends Activity {
             android.widget.Toast.makeText(activity, "Nu am putut porni descărcarea update-ului.", android.widget.Toast.LENGTH_LONG).show());
       }
     }
+  }
+
+  private void registerDownloadReceiver() {
+    downloadReceiver = new BroadcastReceiver() {
+      @Override public void onReceive(Context context, android.content.Intent intent) {
+        long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
+        DownloadManager manager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+        DownloadManager.Query query = new DownloadManager.Query().setFilterById(id);
+        try (Cursor cursor = manager.query(query)) {
+          if (cursor != null && cursor.moveToFirst()) {
+            int status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+            if (status == DownloadManager.STATUS_FAILED) {
+              int reason = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON));
+              String detail = downloadError(reason);
+              android.widget.Toast.makeText(MainActivity.this, "Descărcarea a eșuat: " + detail, android.widget.Toast.LENGTH_LONG).show();
+            } else if (status == DownloadManager.STATUS_SUCCESSFUL) {
+              android.widget.Toast.makeText(MainActivity.this, "APK descărcat. Deschide fișierul myweek din Descărcări pentru instalare.", android.widget.Toast.LENGTH_LONG).show();
+            }
+          }
+        } catch (Exception ignored) { }
+      }
+    };
+    IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+    if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(downloadReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+    else registerReceiver(downloadReceiver, filter);
+  }
+
+  private String downloadError(int reason) {
+    switch (reason) {
+      case DownloadManager.ERROR_CANNOT_RESUME: return "conexiunea nu poate fi reluată";
+      case DownloadManager.ERROR_DEVICE_NOT_FOUND: return "spațiul de stocare nu este disponibil";
+      case DownloadManager.ERROR_FILE_ERROR: return "eroare la salvarea fișierului";
+      case DownloadManager.ERROR_HTTP_DATA_ERROR: return "eroare la transferul datelor";
+      case DownloadManager.ERROR_INSUFFICIENT_SPACE: return "nu există suficient spațiu liber";
+      case DownloadManager.ERROR_TOO_MANY_REDIRECTS: return "prea multe redirecționări de la GitHub";
+      case DownloadManager.ERROR_UNHANDLED_HTTP_CODE: return "GitHub a returnat un răspuns HTTP neașteptat";
+      case DownloadManager.ERROR_UNKNOWN: return "eroare necunoscută (Android Download Manager)";
+      default: return "cod Android " + reason;
+    }
+  }
+
+  @Override protected void onDestroy() {
+    if (downloadReceiver != null) {
+      try { unregisterReceiver(downloadReceiver); } catch (Exception ignored) { }
+      downloadReceiver = null;
+    }
+    super.onDestroy();
   }
 
   @Override public void onBackPressed() {
