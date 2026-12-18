@@ -25,11 +25,9 @@ public class MainActivity extends Activity {
     web.addJavascriptInterface(new UpdateBridge(this), "MyWeekUpdater");
     ReminderScheduler.channel(this);
     requestExactAlarmAccess();
-    if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 44);
-    if (android.os.Build.VERSION.SDK_INT >= 29) {
-      if (checkSelfPermission("android.permission.ACTIVITY_RECOGNITION") == android.content.pm.PackageManager.PERMISSION_GRANTED) startStepTracking();
-      else requestPermissions(new String[]{"android.permission.ACTIVITY_RECOGNITION"}, 45);
-    } else startStepTracking();
+    if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+      requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 44);
+    } else requestStepPermissionIfNeeded();
     web.setWebViewClient(new android.webkit.WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
         return openOutside(request.getUrl());
@@ -50,6 +48,12 @@ public class MainActivity extends Activity {
     registerDownloadReceiver();
   }
 
+  private void requestStepPermissionIfNeeded() {
+    if (android.os.Build.VERSION.SDK_INT >= 29 && checkSelfPermission("android.permission.ACTIVITY_RECOGNITION") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+      requestPermissions(new String[]{"android.permission.ACTIVITY_RECOGNITION"}, 45);
+    } else startStepTracking();
+  }
+
   private void startStepTracking() {
     android.hardware.SensorManager sm = (android.hardware.SensorManager) getSystemService(Context.SENSOR_SERVICE);
     if (sm != null && sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER) != null) {
@@ -59,7 +63,11 @@ public class MainActivity extends Activity {
 
   @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-    if (requestCode == 45 && grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) startStepTracking();
+    if (requestCode == 44) {
+      requestStepPermissionIfNeeded();
+    } else if (requestCode == 45 && grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+      startStepTracking();
+    }
   }
 
   private void requestExactAlarmAccess() {
@@ -93,6 +101,12 @@ public class MainActivity extends Activity {
         try { out.put(k.substring(4), p.getInt(k, 0)); } catch (Exception ignored) { }
       }
       return out.toString();
+    }
+    @JavascriptInterface public boolean hasStepPermission() {
+      return android.os.Build.VERSION.SDK_INT < 29 || activity.checkSelfPermission("android.permission.ACTIVITY_RECOGNITION") == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+    @JavascriptInterface public void requestStepPermission() {
+      activity.runOnUiThread(() -> activity.requestPermissions(new String[]{"android.permission.ACTIVITY_RECOGNITION"}, 45));
     }
     @JavascriptInterface public boolean isStepCounterAvailable() {
       android.hardware.SensorManager sm = (android.hardware.SensorManager) activity.getSystemService(Context.SENSOR_SERVICE);
