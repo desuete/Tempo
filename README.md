@@ -56,3 +56,5 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Improves step sensor compatibility by supporting both Android's cumulative step-counter sensor and event-based step-detector sensor.
 - Sequences notification and physical-activity permission requests to avoid overlapping Android dialogs.
 - Adds an in-app permission retry action and clearly distinguishes missing hardware from missing permission.
+
+- Checks permission and hardware availability before restoring the step-tracking service after reboot.
