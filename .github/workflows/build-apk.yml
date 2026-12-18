@@ -67,7 +67,9 @@ jobs:
           exit 1
       - name: Read app version
         id: app_version
-        run: echo "name=$(sed -n "s/.*versionName '\\([^']*\\)'.*/\\1/p" app/build.gradle)" >> "$GITHUB_OUTPUT"
+        run: |
+          VERSION_NAME=$(grep "versionName" app/build.gradle | sed "s/.*versionName '\\([^']*\\)'.*/\\1/")
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
       - name: Publish APK release
         if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_version != '') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         uses: softprops/action-gh-release@v2
