@@ -10,10 +10,10 @@ public class MainActivity extends Activity {
   @Override public void onCreate(Bundle state) {
     super.onCreate(state);
     getWindow().requestFeature(Window.FEATURE_NO_TITLE);
-    getWindow().setStatusBarColor(Color.rgb(20,18,29));
-    getWindow().setNavigationBarColor(Color.rgb(20,18,29));
+    getWindow().setStatusBarColor(Color.rgb(16,14,24));
+    getWindow().setNavigationBarColor(Color.rgb(16,14,24));
     WebView web = new WebView(this);
-    web.setBackgroundColor(Color.rgb(20,18,29));
+    web.setBackgroundColor(Color.rgb(16,14,24));
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
