@@ -26,6 +26,10 @@ public class MainActivity extends Activity {
     ReminderScheduler.channel(this);
     requestExactAlarmAccess();
     if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 44);
+    if (android.os.Build.VERSION.SDK_INT >= 29) {
+      if (checkSelfPermission("android.permission.ACTIVITY_RECOGNITION") == android.content.pm.PackageManager.PERMISSION_GRANTED) startStepTracking();
+      else requestPermissions(new String[]{"android.permission.ACTIVITY_RECOGNITION"}, 45);
+    } else startStepTracking();
     web.setWebViewClient(new android.webkit.WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
         return openOutside(request.getUrl());
@@ -44,6 +48,18 @@ public class MainActivity extends Activity {
     setContentView(web);
     web.loadUrl("file:///android_asset/index.html");
     registerDownloadReceiver();
+  }
+
+  private void startStepTracking() {
+    android.hardware.SensorManager sm = (android.hardware.SensorManager) getSystemService(Context.SENSOR_SERVICE);
+    if (sm != null && sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER) != null) {
+      try { StepCounterService.start(this); } catch (Exception ignored) { }
+    }
+  }
+
+  @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    if (requestCode == 45 && grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) startStepTracking();
   }
 
   private void requestExactAlarmAccess() {
@@ -69,6 +85,11 @@ public class MainActivity extends Activity {
 
     @JavascriptInterface public void scheduleReminder(String id,String title,long when) { ReminderScheduler.schedule(activity,id,title,when); }
     @JavascriptInterface public void cancelReminder(String id) { ReminderScheduler.cancel(activity,id); }
+    @JavascriptInterface public int getTodaySteps() { return StepCounterService.todaySteps(activity); }
+    @JavascriptInterface public boolean isStepCounterAvailable() {
+      android.hardware.SensorManager sm = (android.hardware.SensorManager) activity.getSystemService(Context.SENSOR_SERVICE);
+      return sm != null && sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER) != null;
+    }
     @JavascriptInterface public void downloadAndInstall(String rawUrl, String version) {
       try {
         Uri uri = Uri.parse(rawUrl);
