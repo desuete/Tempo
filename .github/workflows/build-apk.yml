@@ -37,7 +37,7 @@ jobs:
           echo "MYWEEK_KEY_ALIAS=$MYWEEK_KEY_ALIAS" >> "$GITHUB_ENV"
           echo "MYWEEK_KEY_PASSWORD=$MYWEEK_KEY_PASSWORD" >> "$GITHUB_ENV"
       - name: Build signed release APK
-        if: ${{ secrets.MYWEEK_KEYSTORE_BASE64 != '' }}
+        if: ${{ env.MYWEEK_KEYSTORE_BASE64 != '' }}
         run: |
           gradle assembleRelease --stacktrace
           mkdir -p dist
