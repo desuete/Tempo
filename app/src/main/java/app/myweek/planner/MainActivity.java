@@ -86,6 +86,14 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void scheduleReminder(String id,String title,long when) { ReminderScheduler.schedule(activity,id,title,when); }
     @JavascriptInterface public void cancelReminder(String id) { ReminderScheduler.cancel(activity,id); }
     @JavascriptInterface public int getTodaySteps() { return StepCounterService.todaySteps(activity); }
+    @JavascriptInterface public String getStepHistory() {
+      org.json.JSONObject out = new org.json.JSONObject();
+      android.content.SharedPreferences p = activity.getSharedPreferences(StepCounterService.PREFS, 0);
+      for (String k : p.getAll().keySet()) if (k.startsWith("day_")) {
+        try { out.put(k.substring(4), p.getInt(k, 0)); } catch (Exception ignored) { }
+      }
+      return out.toString();
+    }
     @JavascriptInterface public boolean isStepCounterAvailable() {
       android.hardware.SensorManager sm = (android.hardware.SensorManager) activity.getSystemService(Context.SENSOR_SERVICE);
       return sm != null && sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER) != null;
