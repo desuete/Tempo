@@ -110,7 +110,7 @@ public class MainActivity extends Activity {
     }
     @JavascriptInterface public boolean isStepCounterAvailable() {
       android.hardware.SensorManager sm = (android.hardware.SensorManager) activity.getSystemService(Context.SENSOR_SERVICE);
-      return sm != null && sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER) != null;
+      return sm != null && (sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_COUNTER) != null || sm.getDefaultSensor(android.hardware.Sensor.TYPE_STEP_DETECTOR) != null);
     }
     @JavascriptInterface public void downloadAndInstall(String rawUrl, String version) {
       try {
