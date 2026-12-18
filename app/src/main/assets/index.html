@@ -162,7 +162,8 @@ function stepGoal(){return Math.max(1000,Math.min(50000,Number(localStorage.getI
 function changeStepGoal(){let v=prompt('Alege obiectivul zilnic de pași (1.000–50.000):',String(stepGoal()));if(v===null)return;let n=Math.round(Number(v));if(!Number.isFinite(n)||n<1000||n>50000){alert('Introdu un număr între 1.000 și 50.000.');return}localStorage.setItem(STEP_GOAL_KEY,String(n));renderSteps()}
 function renderSteps(){
  const available=!!(window.MyWeekUpdater&&MyWeekUpdater.isStepCounterAvailable&&MyWeekUpdater.isStepCounterAvailable());
- let count=available?Number(MyWeekUpdater.getTodaySteps()||0):0,goal=stepGoal(),pct=Math.min(100,Math.round(count/goal*100));
+ const permitted=available&&!!MyWeekUpdater.hasStepPermission();
+ let count=permitted?Number(MyWeekUpdater.getTodaySteps()||0):0,goal=stepGoal(),pct=Math.min(100,Math.round(count/goal*100));
  let hist={};try{hist=available?JSON.parse(MyWeekUpdater.getStepHistory()||'{}'):{};}catch{}
  let ds=Array.from({length:7},(_,i)=>{let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);let k=key(d);return {k,label:['D','L','M','M','J','V','S'][d.getDay()],v:Number(hist[k]||0),today:i===6}});
  let avg=Math.round(ds.reduce((s,x)=>s+x.v,0)/7);
@@ -176,7 +177,7 @@ function renderSteps(){
  document.getElementById('stepsAverage').textContent=avg.toLocaleString('ro-RO');
  let max=Math.max(goal,...ds.map(x=>x.v),1);
  document.getElementById('stepsBars').innerHTML=ds.map(x=>'<div class="steps-bar-col"><div class="steps-bar '+(x.today?'today':'')+'" style="height:'+Math.max(3,x.v/max*100)+'%"></div><small>'+x.label+'</small></div>').join('');
- document.getElementById('stepsStatus').textContent=!available?'Telefonul nu raportează un senzor hardware de pași. Monitorizarea automată nu este disponibilă pe acest dispozitiv.':count===0?'Monitorizarea este activă. Pașii vor apărea aici pe măsură ce te deplasezi.':'Monitorizarea folosește senzorul hardware al telefonului. Distanța și caloriile sunt estimări, nu măsurători medicale.';
+ document.getElementById('stepsStatus').innerHTML=!available?'Telefonul nu raportează un senzor hardware de pași compatibil. Monitorizarea automată nu este disponibilă pe acest dispozitiv.':!permitted?'Pentru numărarea pașilor, myweek. are nevoie de permisiunea Activitate fizică. <button class="steps-goal" onclick="MyWeekUpdater.requestStepPermission()">Permite accesul</button>':count===0?'Monitorizarea este activă. Pașii vor apărea aici pe măsură ce te deplasezi.':'Monitorizarea folosește senzorul hardware al telefonului. Distanța și caloriile sunt estimări, nu măsurători medicale.';
 }
 
 let accent=localStorage.getItem('mw-accent')||'purple';document.getElementById('accentSelect').value=accent;setAccent(accent);render();if(window.MyWeekUpdater)Object.keys(data).forEach(syncDay);showTab('today');renderSteps();setInterval(()=>{if(activeTab==='steps')renderSteps()},15000);setTimeout(()=>checkUpdate(false),1800);
