@@ -35,3 +35,9 @@ A complete visual refresh with animated transitions, a refined dark interface, r
 ## Release 1.5.0
 
 Smart Reminders schedule native Android notifications for future activities, with an acknowledgement action, five-minute repeat notifications, a five-minute snooze, and restoration after device reboot. Android 13+ notification permission is required. Devices without exact-alarm access use Android's inexact alarm fallback.
+
+
+## Release 1.5.1
+
+- Requests Android exact-alarm access so scheduled reminders can fire close to the selected minute instead of relying on delayed inexact alarms.
+- If exact-alarm access is denied, reminders use Android's inexact fallback and may be delayed by the system.
