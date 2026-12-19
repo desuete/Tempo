@@ -105,7 +105,6 @@ public class MainActivity extends Activity {
         if (light) flags |= android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         else flags &= ~(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         activity.getWindow().getDecorView().setSystemUiVisibility(flags);
-        if (stepWebView != null) stepWebView.setBackgroundColor(color);
       });
     }
     @JavascriptInterface public void scheduleReminder(String id,String title,long when) { ReminderScheduler.schedule(activity,id,title,when); }
