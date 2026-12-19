@@ -68,3 +68,9 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Avoids mixing cumulative sensor values across reboots, which could create large incorrect jumps.
 - Uses the cumulative hardware step-counter as the preferred source; uses the one-event-per-step detector only when the cumulative counter is unavailable.
 - Requests unbatched sensor delivery and updates the daily total from sensor deltas.
+
+
+## Release 1.6.3
+
+- Refreshes the step counter immediately when Android's hardware sensor reports new steps, instead of waiting for the screen's polling interval.
+- Synchronizes the step display when the app returns to the foreground and keeps a one-second foreground refresh as a fallback.
