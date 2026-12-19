@@ -82,3 +82,5 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Adds weekly progress, a current goal streak, and daily/weekly achievement milestones.
 - Migrates the existing daily step goal automatically, preserving the user's current preference.
 - Keeps goal settings separate from sensor readings; changing targets never changes recorded step counts.
+
+- Release build: `1.7.0` (`versionCode 15`).
