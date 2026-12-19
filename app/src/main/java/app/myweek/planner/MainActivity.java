@@ -12,11 +12,14 @@ import android.database.Cursor;
 
 public class MainActivity extends Activity {
   private BroadcastReceiver downloadReceiver;
+  private BroadcastReceiver stepReceiver;
+  private android.webkit.WebView stepWebView;
   @Override public void onCreate(android.os.Bundle state) {
     super.onCreate(state);
     getWindow().setStatusBarColor(android.graphics.Color.rgb(16,14,24));
     getWindow().setNavigationBarColor(android.graphics.Color.rgb(16,14,24));
     android.webkit.WebView web = new android.webkit.WebView(this);
+    stepWebView = web;
     web.setBackgroundColor(android.graphics.Color.rgb(16,14,24));
     android.webkit.WebSettings settings = web.getSettings();
     settings.setJavaScriptEnabled(true);
@@ -46,6 +49,7 @@ public class MainActivity extends Activity {
     setContentView(web);
     web.loadUrl("file:///android_asset/index.html");
     registerDownloadReceiver();
+    registerStepReceiver();
   }
 
   private void requestStepPermissionIfNeeded() {
@@ -143,6 +147,20 @@ public class MainActivity extends Activity {
     }
   }
 
+  private void registerStepReceiver() {
+    stepReceiver = new BroadcastReceiver() {
+      @Override public void onReceive(Context context, android.content.Intent intent) {
+        if (stepWebView != null) {
+          stepWebView.post(() -> stepWebView.evaluateJavascript(
+              "if (typeof renderSteps === 'function') renderSteps();", null));
+        }
+      }
+    };
+    IntentFilter filter = new IntentFilter("app.myweek.planner.STEPS_UPDATED");
+    if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(stepReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+    else registerReceiver(stepReceiver, filter);
+  }
+
   private void registerDownloadReceiver() {
     downloadReceiver = new BroadcastReceiver() {
       @Override public void onReceive(Context context, android.content.Intent intent) {
@@ -182,7 +200,18 @@ public class MainActivity extends Activity {
     }
   }
 
+  @Override protected void onResume() {
+    super.onResume();
+    if (stepWebView != null) stepWebView.post(() -> stepWebView.evaluateJavascript(
+        "if (typeof renderSteps === 'function') renderSteps();", null));
+  }
+
   @Override protected void onDestroy() {
+    if (stepReceiver != null) {
+      try { unregisterReceiver(stepReceiver); } catch (Exception ignored) { }
+      stepReceiver = null;
+    }
+    stepWebView = null;
     if (downloadReceiver != null) {
       try { unregisterReceiver(downloadReceiver); } catch (Exception ignored) { }
       downloadReceiver = null;
