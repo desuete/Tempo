@@ -60,3 +60,11 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Checks permission and hardware availability before restoring the step-tracking service after reboot.
 
 - Aligns the in-app version checker with the native Android 1.6.1 build number.
+
+
+## Release 1.6.2
+
+- Improves hardware step-counter handling by persisting a cumulative sensor baseline and detecting device reboot sessions.
+- Avoids mixing cumulative sensor values across reboots, which could create large incorrect jumps.
+- Uses the cumulative hardware step-counter as the preferred source; uses the one-event-per-step detector only when the cumulative counter is unavailable.
+- Requests unbatched sensor delivery and updates the daily total from sensor deltas.
