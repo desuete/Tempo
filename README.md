@@ -84,3 +84,9 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Keeps goal settings separate from sensor readings; changing targets never changes recorded step counts.
 
 - Release build: `1.7.0` (`versionCode 15`).
+
+
+## Release 1.7.1
+
+- Fixes saving custom step goals by guarding a stale reference to the removed goal label.
+- Keeps weekly progress visible even when the percentage is below one percent.
