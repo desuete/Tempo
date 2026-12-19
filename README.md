@@ -97,3 +97,10 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Replaces purple-tinted backgrounds and surfaces with a true black interface and neutral dark-gray cards.
 - Keeps the selected accent color configurable in Settings and applies it to active states, progress, controls, and highlights.
 - Uses black Android status-bar theme color.
+
+
+## Release 1.8.1
+
+- Adds a spring-like active-tab animation, animated icon pop, accent glow and active indicator to bottom navigation.
+- Adds a short fade, lift and blur transition when switching app sections.
+- Respects the Android reduced-motion accessibility preference.
