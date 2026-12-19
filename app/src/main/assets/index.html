@@ -103,6 +103,22 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .steps-goal{border:1px solid #ffffff12;background:#ffffff08;color:var(--accent2);padding:9px 12px;border-radius:11px;font-size:10px;font-weight:800}
 .steps-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:12px}
 @media(max-width:370px){.steps-grid{gap:5px}.steps-stat{padding:10px 7px}.steps-stat strong{font-size:16px}}
+.steps-goal-overview{display:grid;grid-template-columns:1.25fr 1fr;gap:9px;margin-top:12px}
+.steps-goal-card{min-width:0;padding:14px;border:1px solid #ffffff12;background:linear-gradient(145deg,#ffffff0b,#ffffff04);border-radius:17px}
+.steps-goal-card small{display:block;color:var(--muted);font-size:9px;letter-spacing:.8px;font-weight:800}
+.steps-goal-card strong{display:block;font-size:25px;letter-spacing:-1px;margin:7px 0 3px;font-variant-numeric:tabular-nums}
+.steps-goal-card span{font-size:9px;color:var(--muted)}
+.steps-goal-card .steps-track{height:6px;margin:8px 0}
+.steps-achievements,.steps-goal-editor{margin-top:18px;padding:15px;border:1px solid #ffffff12;border-radius:19px;background:linear-gradient(145deg,#ffffff08,#ffffff03)}
+.steps-badges{display:flex;flex-wrap:wrap;gap:7px}
+.steps-badge{padding:8px 10px;border-radius:12px;background:#a98bff18;border:1px solid #a98bff35;color:#d9caff;font-size:10px;font-weight:750}
+.steps-badge.locked{background:#ffffff06;border-color:#ffffff0c;color:#777184}
+.steps-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:-5px}
+.steps-presets button{border:1px solid #a98bff35;background:#a98bff12;color:var(--accent2);padding:9px 3px;border-radius:11px;font-size:10px;font-weight:800}
+.steps-goal-editor .field{margin:12px 0}
+.steps-goal-editor .field input,.steps-goal-editor .field select{width:100%;background:#100e18;border:1px solid #ffffff17;color:var(--text);border-radius:12px;padding:12px;font:inherit}
+@media(max-width:370px){.steps-goal-overview{grid-template-columns:1fr 1fr}.steps-goal-card{padding:11px}.steps-goal-card strong{font-size:21px}}
+
 </style></head><body><main class="app">
 <header class="top"><div class="brand"><div class="mark">m.</div><div><div class="logo">myweek<i>.</i></div><div class="tag">fă loc pentru ce contează</div></div></div><button class="iconbtn" onclick="settings()">⚙</button></header>
 <section class="greet" id="greetingSection"><div class="eyebrow" id="todayLabel">PLANUL TĂU</div><h1 id="greeting">Hai să facem ziua să conteze.</h1><p>Un pas pe rând. Ai controlul.</p></section>
@@ -115,18 +131,32 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <section class="panel view-hidden" id="insightsPanel"><div class="head"><div><h2>Statistici</h2><div class="sub">O imagine clară a progresului tău</div></div></div><div class="insight-grid"><div class="insight-box"><strong id="insightDone">0%</strong><small>Rată de finalizare</small></div><div class="insight-box"><strong id="insightHours">0h</strong><small>Ore planificate</small></div><div class="insight-box"><strong id="insightTasks">0</strong><small>Activități săptămâna asta</small></div><div class="insight-box"><strong id="insightHabits">0</strong><small>Obiceiuri urmărite</small></div></div><div style="font-size:10px;color:var(--accent2);letter-spacing:1px;margin-top:20px">DISTRIBUȚIE PE CATEGORII</div><div id="categoryBars"></div></section>
 
 <section class="panel view-hidden" id="stepsPanel">
-<div class="head"><div><h2>Pașii tăi</h2><div class="sub">Activitate măsurată de senzorul telefonului</div></div><button class="steps-goal" onclick="changeStepGoal()">Obiectiv · <span id="stepsGoalLabel">8.000</span></button></div>
+<div class="head"><div><h2>Pașii tăi</h2><div class="sub">Activitate măsurată de senzorul telefonului</div></div><button class="steps-goal" onclick="document.getElementById('stepGoalsEditor').scrollIntoView({behavior:'smooth',block:'center'})">Editează obiectivele</button></div>
 <div class="steps-hero"><div class="eyebrow">ASTĂZI</div><div class="steps-number" id="stepsToday">0</div><div class="steps-label">pași înregistrați de telefon</div><div class="steps-track"><div class="steps-fill" id="stepsProgress"></div></div><div class="steps-meta"><span id="stepsProgressText">0% din obiectiv</span><span id="stepsRemaining">8.000 rămași</span></div></div>
 <div class="steps-grid"><div class="steps-stat"><strong id="stepsDistance">0,0 km</strong><small>Distanță estimată</small></div><div class="steps-stat"><strong id="stepsCalories">0 kcal</strong><small>Energie estimată</small></div><div class="steps-stat"><strong id="stepsAverage">0</strong><small>Media ultimelor 7 zile</small></div></div>
 <div class="head" style="margin-top:22px"><div><h2>Ultimele 7 zile</h2><div class="sub">Evoluția pașilor înregistrați</div></div></div><div class="steps-bars" id="stepsBars"></div>
+<div class="steps-goal-overview">
+ <div class="steps-goal-card"><small>PROGRES SĂPTĂMÂNAL</small><strong id="stepsWeekProgress">0%</strong><div class="steps-track"><div class="steps-fill" id="stepsWeekFill"></div></div><span id="stepsWeekLabel">0 din 56.000 pași</span></div>
+ <div class="steps-goal-card"><small>SERIE CURENTĂ</small><strong id="stepsStreak">0 zile</strong><span id="stepsStreakHint">Începe-ți seria astăzi.</span></div>
+</div>
+<div class="steps-achievements"><div class="head"><div><h2>Realizări</h2><div class="sub">Praguri atinse astăzi</div></div></div><div id="stepsBadges" class="steps-badges"></div></div>
+<div class="steps-goal-editor" id="stepGoalsEditor">
+ <div class="head"><div><h2>Obiectivele mele</h2><div class="sub">Alege un ritm care ți se potrivește. Le poți schimba oricând.</div></div></div>
+ <div class="field"><label>OBIECTIV ZILNIC · PAȘI</label><input id="dailyStepGoalInput" type="number" inputmode="numeric" min="1000" max="50000" step="500" value="8000"></div>
+ <div class="steps-presets"><button onclick="presetStepGoal(5000)">5.000</button><button onclick="presetStepGoal(8000)">8.000</button><button onclick="presetStepGoal(10000)">10.000</button><button onclick="presetStepGoal(12000)">12.000</button></div>
+ <div class="field"><label>OBIECTIV SĂPTĂMÂNAL · PAȘI</label><input id="weeklyStepGoalInput" type="number" inputmode="numeric" min="7000" max="350000" step="1000" value="56000"></div>
+ <div class="field"><label>ZILE ACTIVE PE SĂPTĂMÂNĂ</label><select id="activeDaysGoalInput"><option value="3">3 zile</option><option value="4">4 zile</option><option value="5" selected>5 zile</option><option value="6">6 zile</option><option value="7">7 zile</option></select></div>
+ <button class="add" style="width:100%;margin-top:5px" onclick="saveStepGoals()">Salvează obiectivele</button>
+ <div class="steps-note">Obiectivele sunt personale. Nu influențează numărul de pași detectați de senzor.</div>
+</div>
 <div class="steps-note" id="stepsStatus">Permite accesul la activitatea fizică pentru a activa monitorizarea.</div>
 </section>
 <div class="bottom">myweek. · spațiul tău, ritmul tău</div></main>
 <nav class="bottom-nav"><button class="active" data-tab="today" onclick="showTab('today')"><span>⌂</span>Azi</button><button data-tab="week" onclick="showTab('week')"><span>▦</span>Săptămână</button><button data-tab="insights" onclick="showTab('insights')"><span>◔</span>Statistici</button><button data-tab="habits" onclick="showTab('habits')"><span>✧</span>Obiceiuri</button><button data-tab="steps" onclick="showTab('steps')"><span>◉</span>Pași</button></nav>
 <div class="modal" id="activityModal"><div class="sheet"><div class="sheet-head"><h2 id="formTitle">Activitate nouă</h2><button class="close" onclick="closeModal('activityModal')">×</button></div><div class="field"><label>NUMELE ACTIVITĂȚII</label><input id="name" maxlength="70" placeholder="Ex. Sală, teme, proiect..."></div><div class="field"><label>CATEGORIE</label><select id="category"><option>Școală</option><option>Sală</option><option>Proiecte</option><option>Învățat</option><option>Personal</option><option>Odihnă</option><option>Somn</option><option>Altele</option></select></div><div class="two"><div class="field"><label>ÎNCEPE</label><input id="start" type="time" value="16:00"></div><div class="field"><label>SE TERMINĂ</label><input id="end" type="time" value="17:00"></div></div><div class="field"><label>PRIORITATE</label><select id="priority"><option value="normal">Normală</option><option value="high">Ridicată</option><option value="low">Scăzută</option></select></div><div class="field"><label>NOTIȚE</label><textarea id="notes" rows="2" maxlength="180" placeholder="Ce vrei să nu uiți?"></textarea></div><div class="form-actions"><button class="secondary" onclick="closeModal('activityModal')">Anulează</button><button class="primary" onclick="saveActivity()">Salvează</button></div></div></div>
-<div class="modal" id="settingsModal"><div class="sheet"><div class="sheet-head"><h2>Setări</h2><button class="close" onclick="closeModal('settingsModal')">×</button></div><div class="setting"><span>Culoare accent</span><select id="accentSelect" onchange="setAccent(this.value)"><option value="purple">Mov</option><option value="blue">Albastru</option><option value="green">Verde</option><option value="pink">Roz</option></select></div><div class="setting"><span>Versiune</span><b>1.6.3</b></div><div class="setting" style="display:block"><div class="update-msg" id="updateStatus">Poți verifica dacă există o versiune nouă.</div><a class="link" id="updateLink" href="#">Deschide pagina de update ↗</a><button class="add" style="margin-top:10px" onclick="checkUpdate(true)">Verifică update</button></div><div class="setting"><span>Backup date</span><button class="secondary" style="border:0;border-radius:9px;padding:8px 10px" onclick="exportData()">Exportă</button></div></div></div>
+<div class="modal" id="settingsModal"><div class="sheet"><div class="sheet-head"><h2>Setări</h2><button class="close" onclick="closeModal('settingsModal')">×</button></div><div class="setting"><span>Culoare accent</span><select id="accentSelect" onchange="setAccent(this.value)"><option value="purple">Mov</option><option value="blue">Albastru</option><option value="green">Verde</option><option value="pink">Roz</option></select></div><div class="setting"><span>Versiune</span><b>1.7.0</b></div><div class="setting" style="display:block"><div class="update-msg" id="updateStatus">Poți verifica dacă există o versiune nouă.</div><a class="link" id="updateLink" href="#">Deschide pagina de update ↗</a><button class="add" style="margin-top:10px" onclick="checkUpdate(true)">Verifică update</button></div><div class="setting"><span>Backup date</span><button class="secondary" style="border:0;border-radius:9px;padding:8px 10px" onclick="exportData()">Exportă</button></div></div></div>
 <script>
-const VERSION='1.6.3',API='https://api.github.com/repos/xlow12345/myweek-Android/releases/latest',RELEASE='https://github.com/xlow12345/myweek-Android/releases/latest';
+const VERSION='1.7.0',API='https://api.github.com/repos/xlow12345/myweek-Android/releases/latest',RELEASE='https://github.com/xlow12345/myweek-Android/releases/latest';
 const daysRo=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'],months=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'],colors={purple:['#a78bfa','#c4b5fd'],blue:['#80aef5','#b4d2ff'],green:['#83d5ae','#b2efd0'],pink:['#ed9ac8','#f5c1df']};
 function read(k,f){try{return JSON.parse(localStorage.getItem(k)||'null')??f}catch{return f}}let today=new Date();today.setHours(0,0,0,0);let selected=new Date(today),weekStart=monday(today),data=read('mw-data',{}),habits=read('mw-habits',[]),editing=null;
 function monday(d){let x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return x}function key(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}function parse(k){let [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}function fmt(d){return d.getDate()+' '+months[d.getMonth()]}function mins(t){let [h,m]=t.split(':').map(Number);return h*60+m}function persist(){localStorage.setItem('mw-data',JSON.stringify(data));localStorage.setItem('mw-habits',JSON.stringify(habits))}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -157,16 +187,28 @@ function resetFocus(){clearInterval(focusInterval);focusRunning=false;focusSecon
 function renderInsights(){let all=dates().flatMap(d=>data[key(d)]||[]),done=all.filter(a=>a.done).length,total=all.reduce((s,a)=>s+Math.max(0,mins(a.end)-mins(a.start)),0),counts={};all.forEach(a=>counts[a.category]=(counts[a.category]||0)+1);document.getElementById('insightDone').textContent=(all.length?Math.round(done/all.length*100):0)+'%';document.getElementById('insightHours').textContent=(total/60).toFixed(1)+'h';document.getElementById('insightTasks').textContent=all.length;document.getElementById('insightHabits').textContent=habits.length;let max=Math.max(1,...Object.values(counts));document.getElementById('categoryBars').innerHTML=Object.keys(counts).length?Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,v])=>'<div class="bar-row"><span>'+esc(n)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(v/max*100)+'%"></div></div><b>'+v+'</b></div>').join(''):'<p class="muted">Adaugă activități pentru a vedea statisticile.</p>'}
 
 
-const STEP_GOAL_KEY='mw-step-goal';
-function stepGoal(){return Math.max(1000,Math.min(50000,Number(localStorage.getItem(STEP_GOAL_KEY)||8000)))}
-function changeStepGoal(){let v=prompt('Alege obiectivul zilnic de pași (1.000–50.000):',String(stepGoal()));if(v===null)return;let n=Math.round(Number(v));if(!Number.isFinite(n)||n<1000||n>50000){alert('Introdu un număr între 1.000 și 50.000.');return}localStorage.setItem(STEP_GOAL_KEY,String(n));renderSteps()}
+const STEP_GOALS_KEY='mw-step-goals';
+function stepGoals(){let g=read(STEP_GOALS_KEY,null);if(!g){let daily=Math.max(1000,Math.min(50000,Number(localStorage.getItem('mw-step-goal')||8000)));g={daily,weekly:daily*7,activeDays:5};localStorage.setItem(STEP_GOALS_KEY,JSON.stringify(g))}return {daily:Math.max(1000,Math.min(50000,Number(g.daily)||8000)),weekly:Math.max(7000,Math.min(350000,Number(g.weekly)||56000)),activeDays:Math.max(3,Math.min(7,Number(g.activeDays)||5))}}
+function stepGoal(){return stepGoals().daily}
+function presetStepGoal(n){document.getElementById('dailyStepGoalInput').value=n;document.getElementById('weeklyStepGoalInput').value=n*7}
+function saveStepGoals(){let daily=Math.round(Number(document.getElementById('dailyStepGoalInput').value)),weekly=Math.round(Number(document.getElementById('weeklyStepGoalInput').value)),activeDays=Number(document.getElementById('activeDaysGoalInput').value);if(!Number.isFinite(daily)||daily<1000||daily>50000||!Number.isFinite(weekly)||weekly<7000||weekly>350000){alert('Alege un obiectiv zilnic între 1.000–50.000 și unul săptămânal între 7.000–350.000.');return}localStorage.setItem(STEP_GOALS_KEY,JSON.stringify({daily,weekly,activeDays}));localStorage.setItem('mw-step-goal',String(daily));renderSteps();alert('Obiectivele au fost salvate.')}
 function renderSteps(){
  const available=!!(window.MyWeekUpdater&&MyWeekUpdater.isStepCounterAvailable&&MyWeekUpdater.isStepCounterAvailable());
  const permitted=available&&!!MyWeekUpdater.hasStepPermission();
- let count=permitted?Number(MyWeekUpdater.getTodaySteps()||0):0,goal=stepGoal(),pct=Math.min(100,Math.round(count/goal*100));
+ let count=permitted?Number(MyWeekUpdater.getTodaySteps()||0):0,goals=stepGoals(),goal=goals.daily,pct=Math.min(100,Math.round(count/goal*100));
  let hist={};try{hist=available?JSON.parse(MyWeekUpdater.getStepHistory()||'{}'):{};}catch{}
  let ds=Array.from({length:7},(_,i)=>{let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);let k=key(d);return {k,label:['D','L','M','M','J','V','S'][d.getDay()],v:Number(hist[k]||0),today:i===6}});
  let avg=Math.round(ds.reduce((s,x)=>s+x.v,0)/7);
+ let weekTotal=ds.reduce((s,x)=>s+x.v,0),weekPct=Math.min(100,Math.round(weekTotal/goals.weekly*100));
+ let streak=0;for(let i=ds.length-1;i>=0;i--){if(ds[i].v>=goal)streak++;else if(i===ds.length-1&&ds[i].today)continue;else break}
+ let activeDays=ds.filter(x=>x.v>=Math.max(1000,Math.round(goal*.5))).length;
+ document.getElementById('stepsWeekProgress').textContent=weekPct+'%';
+ document.getElementById('stepsWeekFill').style.width=weekPct+'%';
+ document.getElementById('stepsWeekLabel').textContent=weekTotal.toLocaleString('ro-RO')+' din '+goals.weekly.toLocaleString('ro-RO')+' pași';
+ document.getElementById('stepsStreak').textContent=streak+' '+(streak===1?'zi':'zile');
+ document.getElementById('stepsStreakHint').textContent=activeDays+' din '+goals.activeDays+' zile active săptămâna aceasta';
+ document.getElementById('stepsBadges').innerHTML=[{n:'Primii 1.000',ok:count>=1000},{n:'5.000 pași',ok:count>=5000},{n:'10.000 pași',ok:count>=10000},{n:'Obiectiv zilnic',ok:count>=goal},{n:'Obiectiv săptămânal',ok:weekTotal>=goals.weekly}].map(b=>'<span class="steps-badge '+(b.ok?'':'locked')+'">'+(b.ok?'✓ ':'○ ')+b.n+'</span>').join('');
+ document.getElementById('dailyStepGoalInput').value=goal;document.getElementById('weeklyStepGoalInput').value=goals.weekly;document.getElementById('activeDaysGoalInput').value=String(goals.activeDays);
  document.getElementById('stepsToday').textContent=count.toLocaleString('ro-RO');
  document.getElementById('stepsGoalLabel').textContent=goal.toLocaleString('ro-RO');
  document.getElementById('stepsProgress').style.width=pct+'%';
