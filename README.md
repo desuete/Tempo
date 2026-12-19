@@ -90,3 +90,10 @@ Smart Reminders schedule native Android notifications for future activities, wit
 
 - Fixes saving custom step goals by guarding a stale reference to the removed goal label.
 - Keeps weekly progress visible even when the percentage is below one percent.
+
+
+## Release 1.8.0
+
+- Replaces purple-tinted backgrounds and surfaces with a true black interface and neutral dark-gray cards.
+- Keeps the selected accent color configurable in Settings and applies it to active states, progress, controls, and highlights.
+- Uses black Android status-bar theme color.
