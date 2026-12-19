@@ -74,3 +74,11 @@ Smart Reminders schedule native Android notifications for future activities, wit
 
 - Refreshes the step counter immediately when Android's hardware sensor reports new steps, instead of waiting for the screen's polling interval.
 - Synchronizes the step display when the app returns to the foreground and keeps a one-second foreground refresh as a fallback.
+
+
+## Release 1.7.0
+
+- Adds fully customizable daily and weekly step targets, plus a configurable active-days-per-week target.
+- Adds weekly progress, a current goal streak, and daily/weekly achievement milestones.
+- Migrates the existing daily step goal automatically, preserving the user's current preference.
+- Keeps goal settings separate from sensor readings; changing targets never changes recorded step counts.
