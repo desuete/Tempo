@@ -109,6 +109,9 @@ public class MainActivity extends Activity {
     }
     @JavascriptInterface public void scheduleReminder(String id,String title,long when) { ReminderScheduler.schedule(activity,id,title,when); }
     @JavascriptInterface public void cancelReminder(String id) { ReminderScheduler.cancel(activity,id); }
+    @JavascriptInterface public void scheduleSubscriptionAlarm(String id,String title,long when) { SubscriptionAlarmScheduler.schedule(activity,id,title,when); }
+    @JavascriptInterface public void cancelSubscriptionAlarm(String id) { SubscriptionAlarmScheduler.cancel(activity,id); }
+    @JavascriptInterface public boolean isSubscriptionCancelled(String id) { return SubscriptionAlarmScheduler.isCancelled(activity,id); }
     @JavascriptInterface public int getTodaySteps() { return StepCounterService.todaySteps(activity); }
     @JavascriptInterface public String getStepHistory() {
       org.json.JSONObject out = new org.json.JSONObject();
