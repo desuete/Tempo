@@ -43,7 +43,7 @@ public final class SubscriptionAlarmScheduler {
     PendingIntent pi=PendingIntent.getBroadcast(c,code(id),i,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
     android.content.SharedPreferences prefs=c.getSharedPreferences(PREFS,0);
     String current=prefs.getString(PREFIX+id,null);
-    if(current!=null){int split=current.lastIndexOf("\\n");if(split>=0)prefs.edit().putString(PREFIX+id,current.substring(0,split+1)+when).apply();}
+    if(current!=null){int split=current.lastIndexOf("\n");if(split>=0)prefs.edit().putString(PREFIX+id,current.substring(0,split+1)+when).apply();}
     if(Build.VERSION.SDK_INT>=31&&!am.canScheduleExactAlarms()) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,when,pi);
     else if(Build.VERSION.SDK_INT>=23) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,when,pi);
     else am.setExact(AlarmManager.RTC_WAKEUP,when,pi);
