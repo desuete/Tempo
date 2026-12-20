@@ -231,6 +231,7 @@ public class MainActivity extends Activity {
 
   @Override protected void onResume() {
     super.onResume();
+    SubscriptionAlarmScheduler.restore(this);
     if (stepWebView != null) stepWebView.post(() -> stepWebView.evaluateJavascript(
         "if (typeof renderSteps === 'function') renderSteps();", null));
   }
