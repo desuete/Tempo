@@ -118,6 +118,6 @@ Smart Reminders schedule native Android notifications for future activities, wit
 
 ## Release 1.10.0
 
-- Adds a subscription tracker with renewal dates, reminder date/time, optional cost and notes.
-- Schedules native Android alarm notifications with alarm sound and vibration, repeating every five minutes until marked cancelled; supports a ten-minute snooze and a direct "Am anulat" action.
-- Restores pending subscription alarms after device reboot and preserves subscription data in local storage and exports.
+- Subscription manager with service name, optional price, next renewal date, and a selectable alarm date/time.
+- Native Android alarm notifications use the alarm sound and vibration, repeat every five minutes until the user marks the subscription cancelled, and offer a ten-minute snooze.
+- Subscription alarm schedules are restored after device reboot. Subscription data is included in local backups.
