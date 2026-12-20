@@ -13,7 +13,7 @@ permissions:
   contents: write
 jobs:
   android:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     env:
       MYWEEK_KEYSTORE_BASE64: ${{ secrets.MYWEEK_KEYSTORE_BASE64 }}
       MYWEEK_KEYSTORE_PASSWORD: ${{ secrets.MYWEEK_KEYSTORE_PASSWORD }}
