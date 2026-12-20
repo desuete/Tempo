@@ -114,3 +114,10 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Adds personal goals with editable progress, editable habits with frequency settings and streaks, and configurable focus/break sessions with local history.
 - Adds multi-day activity creation for the selected week and expanded weekly/monthly reports.
 - Keeps native step counts sourced from Android sensors. No sample step totals are inserted.
+
+
+## Release 1.10.0
+
+- Adds a subscription tracker with renewal dates, reminder date/time, optional cost and notes.
+- Schedules native Android alarm notifications with alarm sound and vibration, repeating every five minutes until marked cancelled; supports a ten-minute snooze and a direct "Am anulat" action.
+- Restores pending subscription alarms after device reboot and preserves subscription data in local storage and exports.
