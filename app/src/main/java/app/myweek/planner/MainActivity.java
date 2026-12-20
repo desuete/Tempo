@@ -109,6 +109,20 @@ public class MainActivity extends Activity {
     }
     @JavascriptInterface public void scheduleReminder(String id,String title,long when) { ReminderScheduler.schedule(activity,id,title,when); }
     @JavascriptInterface public void cancelReminder(String id) { ReminderScheduler.cancel(activity,id); }
+    @JavascriptInterface public boolean hasExactAlarmPermission() {
+      if (android.os.Build.VERSION.SDK_INT < 31) return true;
+      android.app.AlarmManager alarms = (android.app.AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
+      return alarms != null && alarms.canScheduleExactAlarms();
+    }
+    @JavascriptInterface public void openExactAlarmSettings() {
+      if (android.os.Build.VERSION.SDK_INT >= 31) activity.runOnUiThread(() -> {
+        try {
+          android.content.Intent intent = new android.content.Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+          intent.setData(Uri.parse("package:" + activity.getPackageName()));
+          activity.startActivity(intent);
+        } catch (Exception ignored) { }
+      });
+    }
     @JavascriptInterface public void scheduleSubscriptionAlarm(String id,String title,long when) { SubscriptionAlarmScheduler.schedule(activity,id,title,when); }
     @JavascriptInterface public void cancelSubscriptionAlarm(String id) { SubscriptionAlarmScheduler.cancel(activity,id); }
     @JavascriptInterface public boolean isSubscriptionCancelled(String id) { return SubscriptionAlarmScheduler.isCancelled(activity,id); }
