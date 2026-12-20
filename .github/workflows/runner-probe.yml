@@ -1,0 +1,15 @@
+name: Hosted runner diagnostic
+on:
+  push:
+    paths:
+      - ".github/workflows/runner-probe.yml"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm hosted runner allocation
+        run: |
+          echo "runner-assigned"
+          uname -a
