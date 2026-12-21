@@ -274,6 +274,87 @@ button,.panel,.tool-tile,.day,.activity,.stat,.hero{transition:background .25s e
 button:active,.tool-tile:active{transform:scale(.975)}
 @media(max-width:380px){.app{padding-left:13px;padding-right:13px}.greet h1{font-size:31px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* TEMPO · full layout pass */
+.app{max-width:560px;padding:22px 20px 34px}
+.top{padding:4px 0 34px;align-items:center}
+.brand{gap:14px}.mark{width:42px;height:42px;border-radius:13px}
+.logo{font-size:21px;letter-spacing:3px}.tag{font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
+.iconbtn{width:42px;height:42px;border-radius:50%;font-size:17px}
+.greet{margin:0 0 25px}.greet .eyebrow{font-size:9px;letter-spacing:2.4px}
+.greet h1{font-size:34px;line-height:1.08;letter-spacing:-1.6px;margin:10px 0 7px}
+.greet p{font-size:12px;letter-spacing:.1px}
+#weekHero{position:relative;min-height:174px;padding:23px 22px 20px;border-radius:25px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#weekHero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d5bd8b24;border-radius:50%;right:-62px;top:-75px;box-shadow:0 0 0 18px #d5bd8b08,0 0 0 38px #d5bd8b06}
+#weekHero .hero-top{font-size:10px;letter-spacing:1.1px;text-transform:uppercase}
+#weekHero .hero-bottom{align-items:flex-end;margin-top:19px}
+#weekHero .pct{font-size:43px;line-height:1;letter-spacing:-2px}
+#weekHero .pct small{font-size:11px;margin-left:5px}
+#weekHero .hero-bottom>span{font-size:37px!important;color:#d9c18e;margin:0 5px 3px 0;z-index:1}
+#weekHero .track{height:5px;margin-top:16px;background:#ffffff20}
+#weekHead{margin:31px 1px 14px;align-items:center}
+#weekHead .section-title{font-size:18px;letter-spacing:-.6px}
+#weekHead .nav span{font-size:9px;letter-spacing:.6px;text-transform:uppercase}
+#days{gap:7px}
+#days .day{min-height:76px;border-radius:18px;padding:11px 1px 9px;gap:0}
+#days .day span{font-size:9px;letter-spacing:.8px;text-transform:uppercase}
+#days .day b{font-size:18px;font-weight:700;margin-top:8px}
+#days .day.active{background:linear-gradient(145deg,#e7d2a7,#b18e57)!important;box-shadow:0 8px 22px #c5a46d25!important}
+.selected-day-hint{margin:9px 3px 0;font-size:9px;letter-spacing:.2px}
+#agendaPanel{margin-top:24px;padding:19px 18px 15px;border-radius:24px}
+#agendaPanel .head{margin-bottom:17px}
+#agendaPanel .head h2{font-size:18px;letter-spacing:-.5px}
+#agendaPanel .sub{font-size:10px}
+#agendaPanel .add{border-radius:100px;padding:10px 15px;font-size:10px;letter-spacing:.2px}
+#agenda{position:relative;padding-left:2px}
+#agenda:empty:after{content:"Nicio activitate planificată încă";display:block;padding:28px 8px;text-align:center;color:#8f8b82;font-size:11px}
+#agenda .activity{grid-template-columns:48px 2px minmax(0,1fr) 44px;gap:12px;padding:15px 0;border-top:1px solid #ffffff0d}
+#agenda .time{font-size:10px;font-variant-numeric:tabular-nums}
+#agenda .rail{width:2px;border-radius:5px}
+#agenda .name{font-size:13px;font-weight:650;letter-spacing:-.2px}
+#agenda .meta{font-size:10px;margin-top:5px}
+#statsPanel{padding:18px;border-radius:23px;margin-top:14px}
+#statsPanel .head h2{font-size:15px}
+#statsPanel .stats{gap:8px}
+#statsPanel .stat{padding:14px 12px;border-radius:16px;background:#ffffff05!important}
+#statsPanel .stat strong{font-size:23px;letter-spacing:-1px}
+#statsPanel .stat span{font-size:9px;letter-spacing:.2px}
+#stepsMini{padding:18px 19px;border-radius:22px;align-items:center}
+#stepsMini strong{font-size:29px;letter-spacing:-1px}
+#stepsMini p{font-size:10px;color:#969087}
+#habitsPanel{border-radius:22px;padding:18px}
+.bottom-nav{left:12px;right:12px;bottom:10px;border:1px solid #ffffff20;border-radius:22px;padding:8px 9px calc(8px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,minmax(0,1fr));background:#101010ed}
+.bottom-nav button{min-height:48px;border-radius:15px;font-size:9px;letter-spacing:.2px}
+.bottom-nav button span{font-size:18px}
+.bottom-nav .nav-add{width:48px;height:48px;justify-self:center;align-self:center;border-radius:17px}
+.bottom-nav button.active{background:#c5a46d13!important}
+#tasksPanel,#insightsPanel,#habitsPanel,#stepsPanel,#toolsPanel,#goalsPanel,#subscriptionsPanel{margin-top:5px;padding:21px 19px;border-radius:25px}
+#tasksPanel .head h2,#insightsPanel .head h2,#habitsPanel .head h2,#stepsPanel .head h2,#goalsPanel .head h2,#subscriptionsPanel .head h2{font-size:22px;letter-spacing:-.9px}
+#subscriptionsPanel .head{align-items:center}
+#subscriptionsPanel .subscription-summary{margin:18px 0}
+#subscriptionsPanel #subscriptionList{display:grid;gap:11px}
+#toolsPanel .tools-heading{padding:5px 1px 19px}
+#toolsPanel .tools-heading h2{font-size:27px;letter-spacing:-1px;margin:9px 0}
+#toolsPanel .tools-grid{gap:10px}
+#toolsPanel .tool-tile{min-height:142px;padding:17px;border-radius:20px;text-align:left;align-items:flex-start}
+#toolsPanel .tool-tile>span{font-size:23px;margin-bottom:8px}
+#toolsPanel .tool-tile b{font-size:13px}
+#toolsPanel .tool-tile small{font-size:10px}
+#insightsPanel .insight-grid{gap:10px}
+#insightsPanel .insight-box{padding:17px;border-radius:18px}
+#insightsPanel .insight-box strong{font-size:27px}
+#stepsPanel .steps-hero{padding:25px 20px;border-radius:23px}
+#stepsPanel .steps-number{font-size:44px;letter-spacing:-2px}
+#stepsPanel .steps-grid{gap:9px}
+#stepsPanel .steps-stat{padding:15px;border-radius:17px}
+.modal{background:#000d;backdrop-filter:blur(10px);padding:12px}
+.sheet{border-radius:27px 27px 20px 20px;padding:22px 20px;background:linear-gradient(150deg,#1b1a18,#0c0c0b)}
+.sheet-head h2{font-size:21px;letter-spacing:-.7px}
+.field label{letter-spacing:1px;font-size:9px}
+.field input,.field select,.field textarea,.setting select{border-radius:14px;padding:13px}
+.form-actions button{border-radius:14px}
+@media(min-width:560px){.app{padding-top:28px}#weekHero{min-height:185px}}
+@media(max-width:390px){.app{padding-left:15px;padding-right:15px}#weekHead{align-items:flex-start;flex-direction:column;gap:12px}#weekHead .nav{width:100%;justify-content:flex-end}.greet h1{font-size:31px}}
 </style></head><body><main class="app">
 <header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 9h24L27 23l9 16H12l9-16L12 9Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="logo">TEMPO</div><div class="tag">Planner · Routine · Focus · Activity</div></div></div><button class="iconbtn" onclick="settings()">⚙</button></header>
 <section class="greet" id="greetingSection"><div class="eyebrow" id="todayLabel">PLANUL TĂU</div><h1 id="greeting">Bună, Mario.</h1><p>Ține-ți planul în ritm.</p></section>
