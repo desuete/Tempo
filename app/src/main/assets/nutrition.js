@@ -34,6 +34,8 @@ async function analyzeNutritionPhoto(mime){let cfg=nutritionSettings();if(!cfg.a
 function acceptNutritionScan(){pendingNutritionScan.forEach(x=>nutritionEntries.push({id:'food'+Date.now()+Math.random(),date:key(new Date()),...x,source:'ai'}));localStorage.setItem(NUTRITION_KEY,JSON.stringify(nutritionEntries));pendingNutritionScan=[];nutritionPhotoData=null;document.getElementById('nutritionPhotoPreview').style.display='none';renderNutrition()}
 
 function initNutritionUI(){
+ const home=document.getElementById('homeView'),hero=document.getElementById('weekHero');
+ if(home&&hero&&!document.getElementById('nutritionHomeShortcut')){const shortcut=document.createElement('button');shortcut.id='nutritionHomeShortcut';shortcut.className='nutrition-home-shortcut';shortcut.type='button';shortcut.innerHTML='<span class="nutrition-shortcut-icon">◉</span><span class="nutrition-shortcut-copy"><b>Nutriție</b><small>Calorii, proteine și jurnal alimentar</small></span><span class="nutrition-shortcut-arrow">›</span>';shortcut.onclick=()=>showTab('nutrition');hero.after(shortcut)}
  const tools=document.querySelector('#toolsPanel .tools-grid');
  if(tools&&!document.getElementById('nutritionToolTile')){const b=document.createElement('button');b.id='nutritionToolTile';b.className='tool-tile';b.innerHTML='<span>◉</span><b>Nutriție</b><small>Mese, calorii și macronutrienți</small><em>Jurnal alimentar și scanare AI</em>';b.onclick=()=>showTab('nutrition');tools.prepend(b)}
  const host=document.getElementById('extrasView');if(!host||document.getElementById('nutritionPanel'))return;
