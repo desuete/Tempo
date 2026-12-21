@@ -6,8 +6,8 @@ android {
         applicationId 'app.myweek.planner'
         minSdk 23
         targetSdk 35
-        versionCode 28
-        versionName '1.12.6'
+        versionCode 29
+        versionName '1.12.7'
     }
     signingConfigs {
         release {
