@@ -70,11 +70,27 @@ jobs:
         run: |
           VERSION_NAME=$(grep "versionName" app/build.gradle | sed "s/.*versionName '\\([^']*\\)'.*/\\1/")
           echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+      - name: Normalize release version
+        id: release_version
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_version != '') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release]'))
+        env:
+          INPUT_VERSION: ${{ inputs.release_version }}
+          APP_VERSION: ${{ steps.app_version.outputs.name }}
+        run: |
+          VERSION="${INPUT_VERSION:-$APP_VERSION}"
+          VERSION="${VERSION%.}"
+          VERSION="${VERSION#v}"
+          if [[ ! "$VERSION" =~ ^[0-9]+(\.[0-9]+)*([+-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid release version: $VERSION"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
       - name: Publish APK release
         if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_version != '') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release]'))
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.release_version != '' && format('v{0}', inputs.release_version) || (github.ref_type == 'branch' && format('v{0}', steps.app_version.outputs.name) || github.ref_name) }}
-          name: TEMPO ${{ inputs.release_version != '' && inputs.release_version || (github.ref_type == 'branch' && steps.app_version.outputs.name || github.ref_name) }}
+          tag_name: ${{ steps.release_version.outputs.tag || github.ref_name }}
+          name: TEMPO ${{ steps.release_version.outputs.version || github.ref_name }}
           generate_release_notes: true
           files: dist/tempo.apk
