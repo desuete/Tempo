@@ -14,6 +14,8 @@ public class MainActivity extends Activity {
   private BroadcastReceiver downloadReceiver;
   private BroadcastReceiver stepReceiver;
   private android.webkit.WebView stepWebView;
+  private android.webkit.ValueCallback<Uri[]> nutritionFileCallback;
+  private static final int NUTRITION_FILE_REQUEST = 7314;
   @Override public void onCreate(android.os.Bundle state) {
     super.onCreate(state);
     getWindow().setStatusBarColor(android.graphics.Color.rgb(6,5,10));
@@ -31,6 +33,17 @@ public class MainActivity extends Activity {
     if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
       requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 44);
     } else requestStepPermissionIfNeeded();
+    web.setWebChromeClient(new android.webkit.WebChromeClient() {
+      @Override public boolean onShowFileChooser(android.webkit.WebView view, android.webkit.ValueCallback<Uri[]> callback, android.webkit.WebChromeClient.FileChooserParams params) {
+        if (nutritionFileCallback != null) nutritionFileCallback.onReceiveValue(null);
+        nutritionFileCallback = callback;
+        try {
+          android.content.Intent intent = params.createIntent();
+          startActivityForResult(intent, NUTRITION_FILE_REQUEST);
+          return true;
+        } catch (Exception e) { nutritionFileCallback = null; callback.onReceiveValue(null); return false; }
+      }
+    });
     web.setWebViewClient(new android.webkit.WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
         return openOutside(request.getUrl());
@@ -247,6 +260,25 @@ public class MainActivity extends Activity {
       downloadReceiver = null;
     }
     super.onDestroy();
+  }
+
+  @Override protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+    if (requestCode == NUTRITION_FILE_REQUEST) {
+      if (nutritionFileCallback != null) {
+        Uri[] results = null;
+        if (resultCode == RESULT_OK && data != null) {
+          Uri uri = data.getData();
+          if (uri != null) results = new Uri[]{uri};
+          else if (data.getClipData() != null) {
+            android.content.ClipData clip = data.getClipData(); results = new Uri[clip.getItemCount()];
+            for (int i=0;i<clip.getItemCount();i++) results[i]=clip.getItemAt(i).getUri();
+          }
+        }
+        nutritionFileCallback.onReceiveValue(results); nutritionFileCallback = null;
+      }
+      return;
+    }
+    super.onActivityResult(requestCode, resultCode, data);
   }
 
   @Override public void onBackPressed() {
